@@ -1,0 +1,21 @@
+id = "chris/shelf"
+name = "Shelf"
+version = "1.0.0"
+plugin_api = 38
+author = "chris"
+license = "MIT"
+description = "A private, offline shelf for keeping local file and folder references."
+
+[[widget]]
+id = "shelf"
+entry = "widget.luau"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 500
+height = 560
+placement = "attached"
+position = "auto"
+open_near_click = true
+dismiss_on_outside_click = true

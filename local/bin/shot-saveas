@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+dir="$HOME/Pictures"
+marker=$(mktemp)
+
+noctalia msg screenshot-region
+
+# wait up to 60s for Noctalia to save a new screenshot
+f=""
+for _ in $(seq 1 600); do
+  f=$(find "$dir" -maxdepth 1 -name 'screenshot_*.png' -newer "$marker" | head -n1)
+  [ -n "$f" ] && break
+  sleep 0.1
+done
+rm -f "$marker"
+[ -z "$f" ] && exit 1
+sleep 0.3
+
+dest=$(zenity --file-selection --save \
+  --title="Save screenshot" \
+  --filename="$dir/$(basename "$f")")
+
+if [ -n "$dest" ]; then
+  [ "$dest" != "$f" ] && mv "$f" "$dest"
+else
+  rm -f "$f"
+fi

@@ -1,0 +1,476 @@
+[audio]
+colorize_icons = true
+spectrum_frame_rate = 100
+
+[backdrop]
+enabled = true
+
+[bar]
+order = [ "default" ]
+
+    [bar.default]
+    center = [ "group:g2" ]
+    end = [
+        "privacy",
+        "group:g1",
+        "tray",
+        "status",
+        "caffeine",
+        "bar_3",
+        "volume",
+        "brightness",
+        "network",
+        "battery",
+        "clock"
+    ]
+    font_family = "SF Pro"
+    font_weight = 600
+    margin_ends = 0
+    padding = 7
+    radius = 0
+    start = [ "group:g5", "df", "workspaces", "brac", "bar_4", "group:g3", "group:g4" ]
+    thickness = 26
+    widget_spacing = 7
+
+        [bar.default.dead_zone.actions]
+        middle = "dock-toggle"
+        right = "exec exec noctalia msg settings-open"
+        scroll_down = "exec noctalia msg panel-toggle control-center"
+        scroll_up = "config-reload"
+
+        [[bar.default.capsule_group]]
+        accordion = true
+        accordion_direction = "end"
+        accordion_duration = 150
+        border_width = 0.0
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [
+            "Drawer",
+            "clipboard",
+            "todo",
+            "bar_2",
+            "screenshot",
+            "notifications",
+            "power_profile",
+            "wallpaper",
+            "bar",
+            "bar_5"
+        ]
+        opacity = 0.0
+        padding = 0.0
+
+        [[bar.default.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 0.0
+        enabled = false
+        fill = "surface_container"
+        id = "g2"
+        members = [ "ram", "sysmon" ]
+        opacity = 0.0
+        padding = 0.0
+
+        [[bar.default.capsule_group]]
+        accordion = true
+        accordion_direction = "end"
+        accordion_duration = 150
+        border_width = 0.0
+        enabled = true
+        fill = "surface_container"
+        id = "g5"
+        members = [ "launcher", "theme_mode" ]
+        opacity = 0.0
+        padding = 0.0
+
+        [[bar.default.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 0.0
+        enabled = true
+        fill = "surface_container"
+        id = "g3"
+        members = [ "cpu", "temp" ]
+        opacity = 0.0
+        padding = 0.0
+
+        [[bar.default.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 0.0
+        enabled = true
+        fill = "surface_container"
+        id = "g4"
+        members = [ "ms", "media" ]
+        opacity = 1.0
+        padding = 2.0
+
+[brightness]
+enable_ddcutil = true
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "mic_mute"
+
+[[control_center.shortcuts]]
+type = "keyboard_layout"
+
+[[control_center.shortcuts]]
+type = "session"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[dock]
+auto_hide_reveal_delay_ms = 100
+colorize_icons = true
+compositor_blur = false
+cross_axis_padding = 0
+enabled = false
+icon_shadow = true
+icon_size = 38
+item_spacing = 0
+main_axis_padding = 0
+margin_edge = 5
+pinned = [ "firefox", "brave-origin", "foot", "emacs", "kitty", "org.gnome.Evince", "librewolf", "org.gnome.Software" ]
+position = "left"
+radius = 12
+reserve_space = false
+show_dots = true
+smart_auto_hide = true
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = false
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = true
+    resume_command = "notify-send 'Yeahhhhhhhhhh ! :)'"
+    timeout = 300.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = false
+    timeout = 660.0
+
+[lockscreen]
+transition = [ "crt", "disc", "golden", "honeycomb", "melt", "pixel", "stripes", "vortex", "wipe" ]
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-widget-0000000000000002"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 70.0
+    box_width = 400.0
+    cx = 960.0
+    cy = 1007.0000610351562
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.0
+        background_radius = 0.0
+        center_password_text = true
+        input_opacity = 0.0
+        input_radius = 0.0
+        layout = "compact"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = false
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 70.0
+    box_width = 400.0
+    cx = 960.0
+    cy = 991.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.0
+        background_radius = 0.0
+        center_password_text = true
+        input_opacity = 0.0
+        input_radius = 0.0
+        layout = "compact"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = false
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 672.0
+    box_width = 960.0
+    cx = 960.0
+    cy = 268.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background = false
+        center_text = true
+        font_family = "SF Pro"
+        shadow = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+    box_height = 464.0
+    box_width = 816.0
+    cx = 960.0
+    cy = 172.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+        background = false
+        font_family = "JetBrainsMono Nerd Font"
+
+[plugins]
+enabled = [
+    "chris/appname",
+    "chris/cursor-switcher",
+    "chris/nixos-updates",
+    "chris/notes",
+    "chris/runcat",
+    "chris/timer",
+    "dxryk/yt-downloader"
+]
+
+    [[plugins.source]]
+    enabled = false
+    kind = "git"
+    location = "https://github.com/noctalia-dev/official-plugins"
+    name = "official"
+
+    [[plugins.source]]
+    enabled = false
+    kind = "git"
+    location = "https://github.com/noctalia-dev/community-plugins"
+    name = "community"
+
+[shell]
+app_icon_color = "tertiary_container"
+polkit_agent = true
+umbriel_audio_provider_enabled = true
+
+    [shell.launcher]
+    categories = false
+    layout = "simple"
+
+    [shell.panel]
+    transparency_mode = "glass"
+
+    [shell.screenshot]
+    copy_to_clipboard = true
+    pipe_command = "/home/chris/.local/bin/shot-saveas"
+    pipe_to_command = true
+    save_to_file = false
+
+[theme]
+builtin = "Noctalia"
+community_palette = "Inabakumori"
+mode = "light"
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [ "gtk3", "gtk4", "luciole", "niri" ]
+    enable_community_templates = false
+
+[wallpaper]
+directory = "/home/chris/walls"
+transition = [ "crt", "disc", "golden", "honeycomb", "melt", "pixel", "stripes", "vortex", "wipe" ]
+
+    [wallpaper.default]
+    path = "/home/chris/walls/a_screenshot_of_a_video_game.jpg"
+
+    [wallpaper.last]
+    path = "/home/chris/walls/a_screenshot_of_a_video_game.jpg"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/chris/walls/a_screenshot_of_a_video_game.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/chris/walls/satellites.png"
+
+[weather]
+enabled = false
+
+[widget.Drawer]
+glyph = "chevron-down"
+type = "custom_button"
+
+[widget.active_window]
+min_length = 0
+
+[widget.bar]
+type = "chris/cursor-switcher:bar"
+
+
+[widget.bar_3]
+font_scale = 0.90000000000000013
+scale = 1.1000000000000001
+type = "chris/timer:bar"
+
+[widget.bar_4]
+font_weight = 400
+type = "chris/appname:bar"
+
+    [widget.bar_4.actions]
+    left = "window-switcher"
+    right = "exec niri msg action toggle-overview"
+
+
+[widget.bar_6]
+type = "chris/appname:bar"
+
+[widget.battery]
+display_mode = "graphic"
+font_weight = 700
+
+[widget.brac]
+glyph = "brackets-contain-end"
+interactive = false
+type = "custom_button"
+
+[widget.brightness]
+show_label = false
+show_when_unavailable = true
+
+[widget.clock]
+format = "{:%a %d %b} · {:%H:%M}"
+
+[widget.control-center]
+glyph = "cross"
+
+[widget.cpu]
+scale = 0.90000000000000013
+show_glyph = false
+visualization = "none"
+
+[widget.df]
+glyph = "brackets-contain-start"
+interactive = false
+type = "custom_button"
+
+[widget.launcher]
+custom_image_colorize = true
+custom_label = "/ say"
+font_family = "SF Pro"
+font_weight = 600
+glyph = ""
+show_glyph = false
+
+    [widget.launcher.actions]
+    right = "panel-toggle session"
+
+[widget.media]
+art_size = 14
+font_scale = 0.97999999999999998
+font_weight = 500
+hide_album_art = true
+max_length = 335
+
+[widget.ms]
+custom_image = "/home/chris/nixos-dotfiles/config/fastfetch/note.png"
+glyph = ""
+scale = 0.94999999999999996
+type = "custom_button"
+
+[widget.network]
+scale = 1.2
+show_label = false
+
+[widget.privacy]
+hide_inactive = true
+icon_spacing = 5
+
+[widget.ram]
+scale = 0.90000000000000013
+show_glyph = false
+visualization = "none"
+
+[widget.screenshot.actions]
+left = "screenshot-annotate"
+
+[widget.status]
+capsule = true
+type = "chris/nixos-updates:status"
+
+[widget.sysmon]
+scale = 0.90000000000000013
+show_glyph = false
+stat = "disk_free_pct"
+visualization = "none"
+
+[widget.temp]
+scale = 0.90000000000000013
+show_glyph = false
+visualization = "none"
+
+[widget.tray]
+colorize_icons = true
+hidden = [ "udiskie" ]
+hide_passive = false
+
+[widget.volume]
+show_label = false
+
+[widget.wallpaper]
+glyph = "palette"
+
+[widget.workspaces]
+active_pill_size = 2.7000000000000002
+capsule_border_width = 0.0
+font_family = "JetBrainsMono Nerd Font"
+font_weight = 700
+pill_scale = 0.84999999999999998
+show_icons = false
+style = "minimal"

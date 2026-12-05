@@ -1,0 +1,7 @@
+[shell]
+
+[shell.screenshot]
+    save_to_file = false
+    copy_to_clipboard = true
+    pipe_to_command = true
+    pipe_command = "/home/chris/.local/bin/shot-saveas"
